@@ -12,7 +12,7 @@ type ObservationStore struct {
 }
 
 func NewObservationStore() *ObservationStore {
-	return &ObservationStore{items: make(map[string]model.Observation)}
+	return &ObservationStore{}
 }
 
 func (s *ObservationStore) Save(item model.Observation) error {

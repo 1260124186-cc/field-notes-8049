@@ -1,4 +1,4 @@
-# field-notes-8049 Docker 交付说明
+# field-notes__002 Docker 交付说明
 
 ## 项目概览
 - Field Notes 是面向野外观测团队的本地 HTTP 服务。它保存观测、样本和复核信息，适合在网络不稳定的环境中运行。
@@ -20,8 +20,8 @@ go run ./cmd/server
 ## Docker 构建
 
 ```bash
-./build_benzhi_docker.sh field-notes-8049-benzhi linux/amd64
-docker run --rm -it field-notes-8049-benzhi bash
+./build_benzhi_docker.sh field-notes__002-benzhi linux/amd64
+docker run --rm -it field-notes__002-benzhi bash
 ```
 
 ## 环境

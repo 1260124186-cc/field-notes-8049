@@ -10,7 +10,7 @@ type SpecimenStore struct {
 	items map[string]model.Specimen
 }
 
-func NewSpecimenStore() *SpecimenStore { return &SpecimenStore{items: make(map[string]model.Specimen)} }
+func NewSpecimenStore() *SpecimenStore { return &SpecimenStore{} }
 
 func (s *SpecimenStore) Save(item model.Specimen) error {
 	s.mu.Lock()

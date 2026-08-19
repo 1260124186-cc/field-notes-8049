@@ -10,7 +10,7 @@ type EventStore struct {
 	events []model.Event
 }
 
-func NewEventStore() *EventStore { return &EventStore{events: make([]model.Event, 0, 32)} }
+func NewEventStore() *EventStore { return &EventStore{} }
 
 func (s *EventStore) Append(event model.Event) {
 	s.mu.Lock()
