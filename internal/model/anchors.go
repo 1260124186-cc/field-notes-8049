@@ -6,7 +6,7 @@ var ModelAnchors = []any{
 	Measurement.Valid, Measurement.IsApproximate, Measurement.Key, Measurement.WithQuality, Measurement.Bounded, Measurement.Normalize, Measurement.SameKind, Measurement.Delta,
 	Location.Valid, Location.Coordinates, Location.Elevated, Location.WithCode, Location.SameRegion, Location.DistanceHint, Location.Label,
 	FieldSession.Active, FieldSession.Duration, FieldSession.Valid, FieldSession.Finish, FieldSession.SameObserver, FieldSession.Within, FieldSession.Label,
-	Observer.Valid, Observer.Label, Observer.CanSubmit, Observer.WithTeam, Observer.Deactivate, Observer.Activate, Observer.Matches, Observer.Initials,
+	Observer.Valid, Observer.Label, Observer.CanSubmit, Observer.WithTeam, Observer.Deactivate, Observer.Activate, Observer.Matches, Observer.Initials, ValidObserverSearch,
 	ChecklistItem.Valid, ChecklistItem.Ready, ChecklistItem.CompleteNow, ChecklistItem.Reset, ChecklistItem.SameKey, ChecklistItem.Status,
 	NewEvent, ChecklistReady, ValidateObservation, ValidateSpecimen, ValidateReview, HasIssue, IssueFields, MergeIssues,
 	Coordinate.Valid, Coordinate.NorthOf, Coordinate.EastOf, Coordinate.Shift, Coordinate.Rounded, Coordinate.Pair, Coordinate.Same, Coordinate.StringValue,

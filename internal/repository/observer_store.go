@@ -27,6 +27,9 @@ func (s *ObserverStore) Search(text string) []model.Observer {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	text = strings.TrimSpace(text)
+	if !model.ValidObserverSearch(text) {
+		return []model.Observer{}
+	}
 	out := make([]model.Observer, 0)
 	for _, item := range s.items {
 		if item.Matches(text) {

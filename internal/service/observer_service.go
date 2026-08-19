@@ -26,8 +26,13 @@ func (s *ObserverService) Find(id string) (model.Observer, error) {
 	}
 	return item, nil
 }
-func (s *ObserverService) Search(text string) []model.Observer { return s.store.Search(text) }
-func (s *ObserverService) Active() []model.Observer            { return s.store.Active() }
+func (s *ObserverService) Search(text string) []model.Observer {
+	if !model.ValidObserverSearch(text) {
+		return []model.Observer{}
+	}
+	return s.store.Search(text)
+}
+func (s *ObserverService) Active() []model.Observer { return s.store.Active() }
 func (s *ObserverService) Disable(id string) error {
 	if !s.store.Deactivate(id) {
 		return model.ErrNotFound

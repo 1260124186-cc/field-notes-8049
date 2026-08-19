@@ -24,6 +24,7 @@ func (o Observer) Matches(value string) bool {
 	value = strings.ToLower(strings.TrimSpace(value))
 	return strings.Contains(strings.ToLower(o.ID), value) || strings.Contains(strings.ToLower(o.DisplayName), value)
 }
+func ValidObserverSearch(value string) bool { return strings.TrimSpace(value) != "" }
 func (o Observer) Initials() string {
 	parts := strings.Fields(o.DisplayName)
 	if len(parts) == 0 {
