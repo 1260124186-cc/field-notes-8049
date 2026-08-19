@@ -23,7 +23,5 @@ type Observation struct {
 func (o Observation) IsQueued() bool { return o.Status == StatusQueued }
 
 func (o Observation) Clone() Observation {
-	copyTags := append([]string(nil), o.Tags...)
-	o.Tags = copyTags
 	return o
 }

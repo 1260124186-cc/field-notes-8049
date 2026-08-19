@@ -24,7 +24,7 @@ func (s *ObservationStore) Save(item model.Observation) error {
 	if _, ok := s.items[item.ID]; ok {
 		return model.ErrConflict
 	}
-	s.items[item.ID] = item.Clone()
+	s.items[item.ID] = item
 	return nil
 }
 
@@ -45,7 +45,7 @@ func (s *ObservationStore) Get(id string) (model.Observation, error) {
 	if !ok {
 		return model.Observation{}, model.ErrNotFound
 	}
-	return item.Clone(), nil
+	return item, nil
 }
 
 func (s *ObservationStore) List(filter model.ObservationFilter) []model.Observation {
@@ -54,7 +54,7 @@ func (s *ObservationStore) List(filter model.ObservationFilter) []model.Observat
 	result := make([]model.Observation, 0, len(s.items))
 	for _, item := range s.items {
 		if filter.Matches(item) {
-			result = append(result, item.Clone())
+			result = append(result, item)
 		}
 	}
 	sort.Slice(result, func(i, j int) bool { return result[i].CreatedAt.Before(result[j].CreatedAt) })
