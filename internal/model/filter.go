@@ -26,4 +26,4 @@ func (f ObservationFilter) Matches(o Observation) bool {
 	return true
 }
 
-func (f ObservationFilter) ContextAllowed(ctx context.Context) bool { return true }
+func (f ObservationFilter) ContextAllowed(ctx context.Context) bool { return ctx.Err() == nil }

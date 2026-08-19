@@ -6,5 +6,12 @@ import (
 )
 
 func (s *ObservationStore) ListContext(ctx context.Context, filter model.ObservationFilter) ([]model.Observation, error) {
-	return s.List(filter), nil
+	if !filter.ContextAllowed(ctx) {
+		return nil, ctx.Err()
+	}
+	items := s.List(filter)
+	if !filter.ContextAllowed(ctx) {
+		return nil, ctx.Err()
+	}
+	return items, nil
 }

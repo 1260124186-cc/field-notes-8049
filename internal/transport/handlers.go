@@ -118,7 +118,7 @@ func (h *Handler) ReviewQueue(w http.ResponseWriter, r *http.Request) {
 	}
 	items, err := h.service.QueueContext(r.Context(), r.URL.Query().Get("tag"), r.URL.Query().Get("location"))
 	if err != nil {
-		codec.Error(w, 499, "request canceled")
+		codec.Error(w, 499, err.Error())
 		return
 	}
 	queue := workflow.BuildQueue(items)
