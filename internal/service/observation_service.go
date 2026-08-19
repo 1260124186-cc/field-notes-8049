@@ -33,7 +33,7 @@ func (s *ObservationService) CreateObservation(location, description string, tag
 		return model.Observation{}, model.ErrInvalid
 	}
 	now := s.clock()
-	item := model.Observation{ID: s.next("obs"), Location: location, Description: description, Tags: tags, Status: model.StatusQueued, CreatedAt: now, UpdatedAt: now}
+	item := model.Observation{ID: s.next("obs"), Location: location, Description: description, Tags: append([]string(nil), tags...), Status: model.StatusQueued, CreatedAt: now, UpdatedAt: now}
 	if err := s.observations.Save(item); err != nil {
 		return model.Observation{}, err
 	}
