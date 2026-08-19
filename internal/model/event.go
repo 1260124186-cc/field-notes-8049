@@ -20,3 +20,10 @@ type Event struct {
 func NewEvent(id string, kind EventKind, entity string, at time.Time) Event {
 	return Event{ID: id, Kind: kind, EntityID: entity, Timestamp: at}
 }
+
+func (e Event) Before(other Event) bool {
+	if e.Timestamp.Equal(other.Timestamp) {
+		return e.ID < other.ID
+	}
+	return e.Timestamp.Before(other.Timestamp)
+}

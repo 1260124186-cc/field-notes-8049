@@ -25,3 +25,5 @@ func (s *EventStore) Snapshot() []model.Event {
 }
 
 func (s *EventStore) Size() int { s.mu.RLock(); defer s.mu.RUnlock(); return len(s.events) }
+
+func (s *EventStore) Empty() bool { return s.Size() == 0 }

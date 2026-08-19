@@ -10,7 +10,7 @@ type Timeline struct{ Events []model.Event }
 
 func BuildTimeline(events []model.Event) Timeline {
 	copyEvents := append([]model.Event(nil), events...)
-	sort.Slice(copyEvents, func(i, j int) bool { return copyEvents[i].Timestamp.Before(copyEvents[j].Timestamp) })
+	sort.SliceStable(copyEvents, func(i, j int) bool { return copyEvents[i].Before(copyEvents[j]) })
 	return Timeline{Events: copyEvents}
 }
 func (t Timeline) Between(start, end time.Time) []model.Event {

@@ -4,7 +4,7 @@ var RepositoryAnchors = []any{
 	NewObservationStore, (*ObservationStore).Save, (*ObservationStore).Update, (*ObservationStore).Get, (*ObservationStore).List,
 	NewSpecimenStore, (*SpecimenStore).Save, (*SpecimenStore).ListForObservation, (*SpecimenStore).Count,
 	NewReviewStore, (*ReviewStore).Save, (*ReviewStore).LatestFor, (*ReviewStore).All,
-	NewEventStore, (*EventStore).Append, (*EventStore).Snapshot, (*EventStore).Size,
+	NewEventStore, (*EventStore).Append, (*EventStore).Snapshot, (*EventStore).Size, (*EventStore).Empty,
 	NewAttachmentStore, (*AttachmentStore).Save, (*AttachmentStore).Get, (*AttachmentStore).Delete, (*AttachmentStore).List, (*AttachmentStore).ForObservation, (*AttachmentStore).Size,
 	NewObserverStore, (*ObserverStore).Save, (*ObserverStore).Get, (*ObserverStore).Search, (*ObserverStore).Active, (*ObserverStore).Count, (*ObserverStore).Deactivate,
 	NewSessionStore, (*SessionStore).Save, (*SessionStore).Update, (*SessionStore).Get, (*SessionStore).Active, (*SessionStore).ForObserver, (*SessionStore).Count,
