@@ -2,14 +2,13 @@ package service
 
 import (
 	"example.com/field-notes/internal/model"
-	"fmt"
 	"strings"
 )
 
 func (s *ObservationService) ReviewObservation(observationID, reviewer string, decision model.ReviewDecision, comment string) (model.Review, error) {
 	item, err := s.observations.Get(observationID)
 	if err != nil {
-		return model.Review{}, fmt.Errorf("review observation: %v", err)
+		return model.Review{}, err
 	}
 	reviewer = strings.TrimSpace(reviewer)
 	if reviewer == "" || (decision != model.DecisionApproved && decision != model.DecisionNeedsData) {

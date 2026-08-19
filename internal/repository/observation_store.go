@@ -2,7 +2,6 @@ package repository
 
 import (
 	"example.com/field-notes/internal/model"
-	"fmt"
 	"sort"
 	"sync"
 )
@@ -44,7 +43,7 @@ func (s *ObservationStore) Get(id string) (model.Observation, error) {
 	defer s.mu.RUnlock()
 	item, ok := s.items[id]
 	if !ok {
-		return model.Observation{}, fmt.Errorf("observation missing: %v", model.ErrNotFound)
+		return model.Observation{}, model.ErrNotFound
 	}
 	return item.Clone(), nil
 }

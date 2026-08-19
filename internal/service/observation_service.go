@@ -46,9 +46,5 @@ func (s *ObservationService) Queue(tag, location string) []model.Observation {
 }
 
 func (s *ObservationService) GetObservation(id string) (model.Observation, error) {
-	item, err := s.observations.Get(id)
-	if err != nil {
-		return model.Observation{}, fmt.Errorf("observation lookup: %v", err)
-	}
-	return item, nil
+	return s.observations.Get(id)
 }

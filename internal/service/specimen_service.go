@@ -2,13 +2,12 @@ package service
 
 import (
 	"example.com/field-notes/internal/model"
-	"fmt"
 	"strings"
 )
 
 func (s *ObservationService) RegisterSpecimen(observationID, container string, temperature float64, notes string) (model.Specimen, error) {
 	if _, err := s.observations.Get(observationID); err != nil {
-		return model.Specimen{}, fmt.Errorf("specimen observation: %v", err)
+		return model.Specimen{}, err
 	}
 	container = strings.TrimSpace(container)
 	if container == "" || temperature < -30 || temperature > 40 {
