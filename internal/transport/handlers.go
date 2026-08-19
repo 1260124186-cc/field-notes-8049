@@ -116,7 +116,12 @@ func (h *Handler) ReviewQueue(w http.ResponseWriter, r *http.Request) {
 		codec.Error(w, 405, "method not allowed")
 		return
 	}
-	queue := workflow.BuildQueue(h.service.Queue(r.URL.Query().Get("tag"), r.URL.Query().Get("location")))
+	items, err := h.service.QueueContext(r.Context(), r.URL.Query().Get("tag"), r.URL.Query().Get("location"))
+	if err != nil {
+		codec.Error(w, 499, "request canceled")
+		return
+	}
+	queue := workflow.BuildQueue(items)
 	codec.Write(w, 200, queue.Items())
 }
 

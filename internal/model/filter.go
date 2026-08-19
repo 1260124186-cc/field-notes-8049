@@ -1,5 +1,7 @@
 package model
 
+import "context"
+
 type ObservationFilter struct {
 	Status   ObservationStatus
 	Tag      string
@@ -23,3 +25,5 @@ func (f ObservationFilter) Matches(o Observation) bool {
 	}
 	return true
 }
+
+func (f ObservationFilter) ContextAllowed(ctx context.Context) bool { return true }
