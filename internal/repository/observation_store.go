@@ -16,9 +16,8 @@ func NewObservationStore() *ObservationStore {
 }
 
 func (s *ObservationStore) Save(item model.Observation) error {
-	if s.items == nil {
-		s.items = make(map[string]model.Observation)
-	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	if len(item.Tags) > 12 {
 		return model.ErrInvalid
 	}
