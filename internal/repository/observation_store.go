@@ -44,7 +44,8 @@ func (s *ObservationStore) Get(id string) (model.Observation, error) {
 	defer s.mu.RUnlock()
 	item, ok := s.items[id]
 	if !ok {
-		return model.Observation{}, fmt.Errorf("observation missing: %v", model.ErrNotFound)
+		// 保留 sentinel，便于上层用 errors.Is 识别"记录不存在"
+		return model.Observation{}, fmt.Errorf("observation missing: %w", model.ErrNotFound)
 	}
 	return item.Clone(), nil
 }

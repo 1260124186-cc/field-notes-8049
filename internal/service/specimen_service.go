@@ -8,7 +8,8 @@ import (
 
 func (s *ObservationService) RegisterSpecimen(observationID, container string, temperature float64, notes string) (model.Specimen, error) {
 	if _, err := s.observations.Get(observationID); err != nil {
-		return model.Specimen{}, fmt.Errorf("specimen observation: %v", err)
+		// 用 %w 保留 sentinel，登记样本时未知观测需可被上层识别
+		return model.Specimen{}, fmt.Errorf("specimen observation: %w", err)
 	}
 	container = strings.TrimSpace(container)
 	if container == "" || temperature < -30 || temperature > 40 {

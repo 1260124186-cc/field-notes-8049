@@ -1,6 +1,7 @@
 package transport
 
 import (
+	"errors"
 	"example.com/field-notes/internal/model"
 	"net/http"
 )
@@ -19,10 +20,11 @@ func StatusForError(err error) int {
 	if err == nil {
 		return http.StatusOK
 	}
-	if err == model.ErrNotFound {
+	// 用 errors.Is 识别被包装的 sentinel，避免把"记录不存在"误判为 400
+	if errors.Is(err, model.ErrNotFound) {
 		return http.StatusNotFound
 	}
-	if err == model.ErrConflict {
+	if errors.Is(err, model.ErrConflict) {
 		return http.StatusConflict
 	}
 	return http.StatusBadRequest

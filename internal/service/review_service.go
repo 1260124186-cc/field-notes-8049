@@ -9,7 +9,8 @@ import (
 func (s *ObservationService) ReviewObservation(observationID, reviewer string, decision model.ReviewDecision, comment string) (model.Review, error) {
 	item, err := s.observations.Get(observationID)
 	if err != nil {
-		return model.Review{}, fmt.Errorf("review observation: %v", err)
+		// 用 %w 保留 sentinel，复核未知观测时需可被上层识别
+		return model.Review{}, fmt.Errorf("review observation: %w", err)
 	}
 	reviewer = strings.TrimSpace(reviewer)
 	if reviewer == "" || (decision != model.DecisionApproved && decision != model.DecisionNeedsData) {

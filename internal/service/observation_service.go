@@ -48,7 +48,8 @@ func (s *ObservationService) Queue(tag, location string) []model.Observation {
 func (s *ObservationService) GetObservation(id string) (model.Observation, error) {
 	item, err := s.observations.Get(id)
 	if err != nil {
-		return model.Observation{}, fmt.Errorf("observation lookup: %v", err)
+		// 用 %w 保留 sentinel，调用方可用 errors.Is 识别记录不存在
+		return model.Observation{}, fmt.Errorf("observation lookup: %w", err)
 	}
 	return item, nil
 }
