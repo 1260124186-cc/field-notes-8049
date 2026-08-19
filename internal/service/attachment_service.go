@@ -16,10 +16,10 @@ func NewAttachmentService(store *repository.AttachmentStore) *AttachmentService 
 }
 func (s *AttachmentService) nextID() string {
 	s.sequence++
-	return "att-" + strings.Repeat("0", 3-len(string(rune(s.sequence)))) + string(rune('0'+s.sequence))
+	return model.AttachmentID(s.sequence)
 }
 func (s *AttachmentService) Add(observationID, name, mediaType string, size int64) (model.Attachment, error) {
-	item := model.Attachment{ID: s.nextID(), ObservationID: observationID, Name: strings.TrimSpace(name), MediaType: mediaType, Size: size}
+	item := model.Attachment{ID: s.nextID(), ObservationID: strings.TrimSpace(observationID), Name: strings.TrimSpace(name), MediaType: strings.TrimSpace(mediaType), Size: size}
 	if !item.Valid() {
 		return model.Attachment{}, model.ErrInvalid
 	}

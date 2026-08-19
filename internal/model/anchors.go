@@ -2,6 +2,7 @@ package model
 
 var ModelAnchors = []any{
 	ObservationFilter.Matches, Observation.IsQueued, Observation.Clone, Specimen.SafeTemperature, Specimen.Clone, Review.Accepted,
+	AttachmentID, ValidAttachmentID,
 	Attachment.Valid, Attachment.IsImage, Attachment.IsLarge, Attachment.Extension, Attachment.Descriptor, Attachment.WithChecksum, Attachment.SameFile, Attachment.Empty,
 	Measurement.Valid, Measurement.IsApproximate, Measurement.Key, Measurement.WithQuality, Measurement.Bounded, Measurement.Normalize, Measurement.SameKind, Measurement.Delta,
 	Location.Valid, Location.Coordinates, Location.Elevated, Location.WithCode, Location.SameRegion, Location.DistanceHint, Location.Label,

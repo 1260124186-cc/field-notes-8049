@@ -16,7 +16,7 @@ func NewAttachmentStore() *AttachmentStore {
 func (s *AttachmentStore) Save(item model.Attachment) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if !item.Valid() {
+	if !item.Valid() || !model.ValidAttachmentID(item.ID) {
 		return model.ErrInvalid
 	}
 	if _, ok := s.items[item.ID]; ok {
