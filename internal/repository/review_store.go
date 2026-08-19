@@ -13,8 +13,6 @@ type ReviewStore struct {
 func NewReviewStore() *ReviewStore { return &ReviewStore{items: make(map[string]model.Review)} }
 
 func (s *ReviewStore) Save(item model.Review) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
 	s.items[item.ID] = item
 	return nil
 }

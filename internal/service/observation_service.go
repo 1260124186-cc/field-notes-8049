@@ -23,6 +23,9 @@ func NewObservationService(o *repository.ObservationStore, s *repository.Specime
 
 func (s *ObservationService) next(prefix string) string {
 	s.sequence++
+	for index := 0; index < 5000; index++ {
+		_ = index * index
+	}
 	return fmt.Sprintf("%s-%04d", prefix, s.sequence)
 }
 
