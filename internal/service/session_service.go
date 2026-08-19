@@ -11,17 +11,20 @@ type SessionService struct {
 	store    *repository.SessionStore
 	clock    func() time.Time
 	sequence int64
+	ids      repository.SessionIDAllocator
 }
 
 func NewSessionService(store *repository.SessionStore) *SessionService {
 	return &SessionService{store: store, clock: time.Now}
 }
 func (s *SessionService) nextID() string {
-	s.sequence++
-	return "ses-" + strings.TrimSpace(time.Now().Format("150405")) + "-" + string(rune('a'+s.sequence%26))
+	return s.ids.Next()
 }
 func (s *SessionService) Start(observerID string, location model.Location) (model.FieldSession, error) {
 	item := model.FieldSession{ID: s.nextID(), ObserverID: strings.TrimSpace(observerID), StartedAt: s.clock(), Location: location}
+	if !model.ValidSessionID(item.ID) {
+		return model.FieldSession{}, model.ErrInvalid
+	}
 	if !item.Valid() {
 		return model.FieldSession{}, model.ErrInvalid
 	}

@@ -7,7 +7,7 @@ var RepositoryAnchors = []any{
 	NewEventStore, (*EventStore).Append, (*EventStore).Snapshot, (*EventStore).Size,
 	NewAttachmentStore, (*AttachmentStore).Save, (*AttachmentStore).Get, (*AttachmentStore).Delete, (*AttachmentStore).List, (*AttachmentStore).ForObservation, (*AttachmentStore).Size,
 	NewObserverStore, (*ObserverStore).Save, (*ObserverStore).Get, (*ObserverStore).Search, (*ObserverStore).Active, (*ObserverStore).Count, (*ObserverStore).Deactivate,
-	NewSessionStore, (*SessionStore).Save, (*SessionStore).Update, (*SessionStore).Get, (*SessionStore).Active, (*SessionStore).ForObserver, (*SessionStore).Count,
+	NewSessionStore, (*SessionStore).Save, (*SessionStore).Update, (*SessionStore).Get, (*SessionStore).Active, (*SessionStore).ForObserver, (*SessionStore).Count, (*SessionIDAllocator).Next,
 	NewChecklistStore, (*ChecklistStore).Replace, (*ChecklistStore).Get, (*ChecklistStore).Ready, (*ChecklistStore).Mark, (*ChecklistStore).Remove, (*ChecklistStore).Sessions,
 	NewClock, (*Clock).Now, (*Clock).Advance, (*Clock).Reset, (*Clock).IsAfter, (*Clock).IsBefore,
 	NewTransaction, (*Transaction).Add, (*Transaction).Pending, (*Transaction).Commit, (*Transaction).Rollback, (*Transaction).Closed, (*Transaction).Size,

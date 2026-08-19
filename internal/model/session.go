@@ -1,6 +1,9 @@
 package model
 
-import "time"
+import (
+	"strings"
+	"time"
+)
 
 type FieldSession struct {
 	ID         string     `json:"id"`
@@ -25,3 +28,5 @@ func (s FieldSession) Within(at time.Time) bool {
 	return !at.Before(s.StartedAt) && (s.EndedAt == nil || !at.After(*s.EndedAt))
 }
 func (s FieldSession) Label() string { return s.ID + "@" + s.Location.Label() }
+
+func ValidSessionID(value string) bool { return strings.HasPrefix(value, "ses-") && len(value) > 4 }
