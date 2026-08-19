@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "name": "field-notes",
+  "summary": "离线友好的野外观测记录服务",
+  "user_roles": ["观测员", "复核员", "值班管理员"],
+  "entities": ["observation", "specimen", "review", "tag"],
+  "workflows": [
+    {"id":"record-observation","name":"记录观测","actor":"观测员","entry":"POST /observations","steps":["校验观测字段","保存并加入队列"],"success":"返回观测编号","failure":"非法字段返回 400","verification":"创建后查询队列"},
+    {"id":"register-specimen","name":"登记样本","actor":"观测员","entry":"POST /observations/{id}/specimens","steps":["检查关联观测","校验保存条件"],"success":"返回样本编号","failure":"未知观测返回 404","verification":"创建样本并读取详情"},
+    {"id":"review-observation","name":"复核记录","actor":"复核员","entry":"POST /observations/{id}/review","steps":["读取待复核记录","保存复核结论"],"success":"观测进入 reviewed","failure":"非法结论返回 400","verification":"提交后队列不再返回"}
+  ],
+  "module_plan": [
+    {"package":"internal/model","workflow_ids":["record-observation","register-specimen","review-observation"]},
+    {"package":"internal/repository","workflow_ids":["record-observation","register-specimen","review-observation"]},
+    {"package":"internal/service","workflow_ids":["record-observation","register-specimen","review-observation"]},
+    {"package":"internal/transport","workflow_ids":["record-observation","register-specimen","review-observation"]}
+  ],
+  "interfaces": [
+    {"name":"observation API","workflow_ids":["record-observation"]},
+    {"name":"specimen API","workflow_ids":["register-specimen"]},
+    {"name":"review API","workflow_ids":["review-observation"]}
+  ]
+}
