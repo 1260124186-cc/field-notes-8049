@@ -36,5 +36,5 @@ func MissingKeys(items []model.ChecklistItem) []string {
 	return out
 }
 func ChecklistLabel(items []model.ChecklistItem) string {
-	return string(rune('0'+len(CompletedItems(items)))) + "/" + string(rune('0'+len(items)))
+	return model.ChecklistProgressLabel(len(CompletedItems(items)), len(items))
 }

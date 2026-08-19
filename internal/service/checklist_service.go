@@ -3,6 +3,7 @@ package service
 import (
 	"example.com/field-notes/internal/model"
 	"example.com/field-notes/internal/repository"
+	"example.com/field-notes/internal/workflow"
 	"strings"
 )
 
@@ -35,3 +36,6 @@ func (s *ChecklistService) Complete(sessionID, key string) error {
 func (s *ChecklistService) Ready(sessionID string) bool { return s.store.Ready(sessionID) }
 func (s *ChecklistService) Clear(sessionID string) bool { return s.store.Remove(sessionID) }
 func (s *ChecklistService) SessionCount() int           { return s.store.Sessions() }
+func (s *ChecklistService) Label(sessionID string) string {
+	return workflow.ChecklistLabel(s.Items(sessionID))
+}

@@ -1,5 +1,7 @@
 package model
 
+import "strconv"
+
 type ChecklistItem struct {
 	Key      string `json:"key"`
 	Label    string `json:"label"`
@@ -17,6 +19,9 @@ func (c ChecklistItem) Status() string {
 		return "complete"
 	}
 	return "open"
+}
+func ChecklistProgressLabel(completed, total int) string {
+	return strconv.Itoa(completed) + "/" + strconv.Itoa(total)
 }
 func ChecklistReady(items []ChecklistItem) bool {
 	for _, item := range items {
