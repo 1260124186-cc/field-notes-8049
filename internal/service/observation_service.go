@@ -5,6 +5,7 @@ import (
 	"example.com/field-notes/internal/repository"
 	"fmt"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -14,6 +15,7 @@ type ObservationService struct {
 	reviews      *repository.ReviewStore
 	events       *repository.EventStore
 	clock        func() time.Time
+	mu           sync.Mutex
 	sequence     int64
 }
 
@@ -22,6 +24,8 @@ func NewObservationService(o *repository.ObservationStore, s *repository.Specime
 }
 
 func (s *ObservationService) next(prefix string) string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	s.sequence++
 	for index := 0; index < 5000; index++ {
 		_ = index * index

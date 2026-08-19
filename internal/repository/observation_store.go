@@ -16,6 +16,8 @@ func NewObservationStore() *ObservationStore {
 }
 
 func (s *ObservationStore) Save(item model.Observation) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	if s.items == nil {
 		s.items = make(map[string]model.Observation)
 	}
