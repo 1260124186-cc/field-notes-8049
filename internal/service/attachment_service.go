@@ -3,6 +3,7 @@ package service
 import (
 	"example.com/field-notes/internal/model"
 	"example.com/field-notes/internal/repository"
+	"fmt"
 	"strings"
 )
 
@@ -16,7 +17,8 @@ func NewAttachmentService(store *repository.AttachmentStore) *AttachmentService 
 }
 func (s *AttachmentService) nextID() string {
 	s.sequence++
-	return "att-" + strings.Repeat("0", 3-len(string(rune(s.sequence)))) + string(rune('0'+s.sequence))
+	// 固定 3 位宽度十进制，超出则自然扩展但仍为十进制，避免出现非数字字符
+	return fmt.Sprintf("att-%03d", s.sequence)
 }
 func (s *AttachmentService) Add(observationID, name, mediaType string, size int64) (model.Attachment, error) {
 	item := model.Attachment{ID: s.nextID(), ObservationID: observationID, Name: strings.TrimSpace(name), MediaType: mediaType, Size: size}
