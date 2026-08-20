@@ -1,6 +1,10 @@
 package workflow
 
-import "example.com/field-notes/internal/model"
+import (
+	"strconv"
+
+	"example.com/field-notes/internal/model"
+)
 
 func RequiredItems(items []model.ChecklistItem) []model.ChecklistItem {
 	out := make([]model.ChecklistItem, 0)
@@ -36,5 +40,5 @@ func MissingKeys(items []model.ChecklistItem) []string {
 	return out
 }
 func ChecklistLabel(items []model.ChecklistItem) string {
-	return string(rune('0'+len(CompletedItems(items)))) + "/" + string(rune('0'+len(items)))
+	return strconv.Itoa(len(CompletedItems(items))) + "/" + strconv.Itoa(len(items))
 }
