@@ -22,6 +22,10 @@ func (o Observer) Deactivate() Observer           { o.Active = false; return o }
 func (o Observer) Activate() Observer             { o.Active = true; return o }
 func (o Observer) Matches(value string) bool {
 	value = strings.ToLower(strings.TrimSpace(value))
+	// 空关键词不算有效匹配，避免空白查询命中所有人
+	if value == "" {
+		return false
+	}
 	return strings.Contains(strings.ToLower(o.ID), value) || strings.Contains(strings.ToLower(o.DisplayName), value)
 }
 func (o Observer) Initials() string {
